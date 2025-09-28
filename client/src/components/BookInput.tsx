@@ -38,17 +38,16 @@ export default function BookInput() {
 
   const handleAddBook = (e: React.FormEvent) => {
     e.preventDefault();
-    if (!title || !author || !year || !category) {
+    if (!title || !author || year === null || year === undefined || isNaN(year) || !category) {
       setError("Vui lòng nhập đầy đủ thông tin");
       setIsShowError(true);
     } else {
       dispatch(
         addBook({
-            id: Math.ceil(Math.random() * 100000),
-            title,
-            author,
-            year,
-            category,
+          title,
+          author,
+          year,
+          category,
         })
       );
       setIsShowModal(false);

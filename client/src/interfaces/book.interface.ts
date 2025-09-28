@@ -1,5 +1,5 @@
 export interface Book {
-  id: number | null;
+  id?: number; // id là tùy chọn khi thêm sách mới
   title: string;
   author: string;
   year: number | null;
@@ -12,4 +12,7 @@ export interface initialStateTypes {
   error: string | null | undefined;
   book: Book | null;
   filteredData: Book[];
+  searchTerm: string;
+  categoryFilter: string;
+  sortBy: string;
 }

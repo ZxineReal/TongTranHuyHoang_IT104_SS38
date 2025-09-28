@@ -1,43 +1,43 @@
-import React, { useState } from "react";
-import { useAppDispatch } from "../hooks/useRedux";
+import React from "react";
+import { useAppDispatch, useAppSelector } from "../hooks/useRedux";
 import { filterBooks } from "../redux/slices/book.slice";
 
 export default function BookFilter() {
-  const [searchTerm, setSearchTerm] = useState<string>("");
-  const [categoryFilter, setCategoryFilter] = useState<string>("");
-  const [sortBy, setSortBy] = useState<string>("title-asc");
+  const { searchTerm, categoryFilter, sortBy } = useAppSelector((store) => store.book);
   const dispatch = useAppDispatch();
 
   const handleSearch = (e: React.ChangeEvent<HTMLInputElement>) => {
     const value = e.target.value;
-    setSearchTerm(value);
     dispatch(filterBooks({
-        searchTerm: value, categoryFilter, sortBy,
+      searchTerm: value,
+      categoryFilter,
+      sortBy,
     }));
   };
 
   const handleCategoryFilter = (e: React.ChangeEvent<HTMLSelectElement>) => {
     const value = e.target.value;
-    setCategoryFilter(value);
     dispatch(filterBooks({
-        searchTerm, categoryFilter: value, sortBy,
+      searchTerm,
+      categoryFilter: value,
+      sortBy,
     }));
   };
 
   const handleSort = (e: React.ChangeEvent<HTMLSelectElement>) => {
     const value = e.target.value;
-    setSortBy(value);
     dispatch(filterBooks({
-        searchTerm, categoryFilter, sortBy: value,
+      searchTerm,
+      categoryFilter,
+      sortBy: value,
     }));
   };
 
   const handleClear = () => {
-    setSearchTerm("");
-    setCategoryFilter("");
-    setSortBy("title-asc");
     dispatch(filterBooks({
-        searchTerm: "", categoryFilter: "", sortBy: "title-asc",
+      searchTerm: "",
+      categoryFilter: "",
+      sortBy: "title-asc",
     }));
   };
 

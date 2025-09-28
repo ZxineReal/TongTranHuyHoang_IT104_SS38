@@ -51,18 +51,18 @@ export default function BookItem({ book }: BookTypes) {
 
   const handleUpdate = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!title || !author || !year || !category) {
+    if (!title || !author || year === null || year === undefined || isNaN(year) || !category) {
       setError("Vui lòng nhập đầy đủ thông tin");
       return;
     }
     try {
       await dispatch(
         updateBook({
-            id: book.id,
-            title,
-            author,
-            year,
-            category,
+          id: book.id,
+          title,
+          author,
+          year,
+          category,
         })
       ).unwrap();
       setIsShowEditModal(false);

@@ -3,7 +3,7 @@ import axiosInstance from "../utils/axiosInstance";
 import type { Book } from "../interfaces/book.interface";
 
 export const getAllBooks = createAsyncThunk(
-  "book/getAllBooks",
+  "books/getAllBooks",
   async () => {
     const res = await axiosInstance.get("books");
     return res.data;
@@ -11,7 +11,7 @@ export const getAllBooks = createAsyncThunk(
 );
 
 export const addBook = createAsyncThunk(
-  "book/addBook",
+  "books/addBook",
   async (book: Book) => {
     const res = await axiosInstance.post("/books", book);
     return res.data;
@@ -19,7 +19,7 @@ export const addBook = createAsyncThunk(
 );
 
 export const deleteBook = createAsyncThunk(
-  "book/deleteBook",
+  "books/deleteBook",
   async (id: number) => {
     await axiosInstance.delete(`books/${id}`);
     return id;
@@ -27,7 +27,7 @@ export const deleteBook = createAsyncThunk(
 );
 
 export const updateBook = createAsyncThunk(
-  "book/updateBook",
+  "books/updateBook",
   async (book: Book) => {
     const res = await axiosInstance.put(`books/${book.id}`, book);
     return res.data;

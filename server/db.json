@@ -1,32 +1,18 @@
 {
   "books": [
     {
-      "id": 123,
-      "title": "123",
-      "year": 123,
-      "category": "Fiction",
-      "status": "Available"
-    },
-    {
-      "id": 1112,
-      "title": "123",
-      "author": "123",
-      "year": 123,
+      "id": "81b3",
+      "title": "12",
+      "author": "1",
+      "year": 1,
       "category": "Fiction"
     },
     {
-      "id": 11113,
-      "title": "1234",
-      "author": "12345",
-      "year": 1234,
-      "category": "Fiction"
-    },
-    {
-      "id": 30125,
-      "title": "123444",
-      "author": "123123",
-      "year": 4123123,
-      "category": "Fiction"
+      "id": "d574",
+      "title": "21",
+      "author": "2",
+      "year": 2,
+      "category": "Science"
     }
   ]
 }

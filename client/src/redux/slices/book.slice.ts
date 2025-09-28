@@ -8,6 +8,9 @@ const initialState: initialStateTypes = {
   error: null,
   book: null,
   filteredData: [],
+  searchTerm: "",
+  categoryFilter: "",
+  sortBy: "title-asc",
 };
 
 const bookSlice = createSlice({
@@ -16,6 +19,9 @@ const bookSlice = createSlice({
   reducers: {
     filterBooks: (state, action: PayloadAction<{ searchTerm: string; categoryFilter: string; sortBy: string }>) => {
       const { searchTerm, categoryFilter, sortBy } = action.payload;
+      state.searchTerm = searchTerm;
+      state.categoryFilter = categoryFilter;
+      state.sortBy = sortBy;
       let filtered = [...state.data];
 
       if (searchTerm) {
@@ -76,15 +82,40 @@ const bookSlice = createSlice({
         state.data = state.data.filter((book) => book.id !== action.payload);
         state.filteredData = state.filteredData.filter((book) => book.id !== action.payload);
       })
-      .addCase(deleteBook.rejected, (state, action) => {
-        state.error = action.error.message || "Không thể xóa sách";
-      })
       .addCase(updateBook.fulfilled, (state, action) => {
-        const index = state.data.findIndex((book) => book.id === action.payload.id);
-        if (index !== -1) {
-          state.data[index] = action.payload;
-          state.filteredData[index] = action.payload;
+        const dataIndex = state.data.findIndex((book) => book.id === action.payload.id);
+        if (dataIndex !== -1) {
+          state.data[dataIndex] = action.payload;
         }
+        let filtered = [...state.data];
+        if (state.searchTerm) {
+          filtered = filtered.filter((book) =>
+            book.title.toLowerCase().includes(state.searchTerm.toLowerCase()) ||
+            book.author.toLowerCase().includes(state.searchTerm.toLowerCase())
+          );
+        }
+        if (state.categoryFilter) {
+          filtered = filtered.filter((book) => book.category === state.categoryFilter);
+        }
+        filtered.sort((a, b) => {
+          switch (state.sortBy) {
+            case "title-asc":
+              return a.title.localeCompare(b.title);
+            case "title-desc":
+              return b.title.localeCompare(a.title);
+            case "author-asc":
+              return a.author.localeCompare(b.author);
+            case "author-desc":
+              return b.author.localeCompare(a.author);
+            case "year-asc":
+              return (a.year || 0) - (b.year || 0);
+            case "year-desc":
+              return (b.year || 0) - (a.year || 0);
+            default:
+              return 0;
+          }
+        });
+        state.filteredData = filtered;
       })
       .addCase(updateBook.rejected, (state, action) => {
         state.error = action.error.message || "Không thể cập nhật sách";
